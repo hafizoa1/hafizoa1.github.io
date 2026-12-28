@@ -63,7 +63,7 @@ const Resume = () => {
                     >
                       {expanded ? "Hide responsibilities" : "View responsibilities"}
                     </button>
-                    <ul id={`job-${index}`} hidden={!expanded} className="mt-2 list-disc pl-5 grid gap-2 max-w-[68ch]">
+                    <ul id={`job-${index}`} className={`mt-2 list-disc pl-5 gap-2 max-w-[68ch] ${expanded ? "grid" : "hidden"}`}>
                       {job.responsibilities.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
