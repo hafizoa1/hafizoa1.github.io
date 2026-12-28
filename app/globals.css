@@ -30,3 +30,17 @@
 .board a:hover text {
   text-decoration: underline;
 }
+
+.stairs > div {
+  animation: stair 0.4s ease-in-out both;
+}
+@keyframes stair {
+  to {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stairs {
+    display: none;
+  }
+}
