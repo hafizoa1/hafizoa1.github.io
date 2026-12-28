@@ -1,52 +1,31 @@
-"use client"
+"use client";
 
-import { usePathname } from "next/navigation"; 
-import Link from 'next/link'; 
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { links } from "@/lib/data";
 
-const links = [
-    {
-        name: "home",
-        path: "/"
-    }, 
-    {
-        name: "services",
-        path: "/services"
-    }, 
-    {
-        name: "resume",
-        path: "/resume"
-    }, 
-    {
-        name: "work",
-        path: "/work"
-    }, 
-    {
-        name: "contact",
-        path: "/contact"
-    }, 
-
-]
-
-const Nav = () => {
-
-  const pathname = usePathname(); 
-  console.log(pathname); 
-  return(
-  <nav className="flex gap-8">
-    {links.map((link, index) => {
+const Nav = ({ className = "", onNavigate }) => {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Main" className={className}>
+      {links.map((link) => {
+        const active = link.path === pathname;
         return (
-        <Link 
-          href ={link.path} 
-          key={index}
-          className={`${
-            link.path === pathname && "text-accent border-b-2 border-accent"
-        }capitalize font-medium hover:text-accent transition-all`}
-        >
+          <Link
+            key={link.path}
+            href={link.path}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            className={`py-2 font-medium border-b-2 transition-colors hover:text-accent ${
+              active ? "text-accent border-accent" : "border-transparent"
+            }`}
+          >
             {link.name}
-        </Link>);
-    })}
-  </nav>
+          </Link>
+        );
+      })}
+    </nav>
   );
-}
+};
 
 export default Nav;

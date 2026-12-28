@@ -1,42 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    darkMode: ["class"],
-    content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{js,jsx}", "./app/**/*.{js,jsx}"],
   theme: {
-	container: {
-		center: true, 
-		padding: "15px",
-	},  
-	screens: {
-		sm: '640px',
-		md: '768px',
-		lg: '960px', 
-		xl: '1200px'
-
-	},
-	fontFamily: {
-		primary: "var(--font-jetbrainsMono)", 
-
-	}, 
-  	extend: {
-
-  		colors: {
-			primary: '#1c1c22', 
-			accent: {
-				DEFAULT: '#00ff99', 
-				hover: '#00e187'
-			}
-  		},
-  		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
-  		}
-  	}
+    container: { center: true, padding: { DEFAULT: "16px", md: "32px" } },
+    screens: { sm: "640px", md: "768px", lg: "960px", xl: "1200px" },
+    fontFamily: { primary: ['"Rubik Variable"', "Trebuchet MS", "sans-serif"] },
+    extend: {
+      colors: {
+        primary: "#12356b",
+        ink: "#171411",
+        soft: "#555b66",
+        mist: "#eef2f8",
+        accent: { DEFAULT: "#ffc21a", hover: "#ffd257" },
+        ring: "#00ff99",
+      },
+    },
   },
   plugins: [require("tailwindcss-animate")],
 };

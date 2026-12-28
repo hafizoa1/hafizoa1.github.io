@@ -1,70 +1,23 @@
 "use client";
 
-import {Sheet, SheetContent, SheetTrigger} from "@/components/ui/sheet"
-import { usePathname } from "next/navigation"
-import Link from "next/link"
-import { CiMenuFries } from 'react-icons/ci'
-
-const links = [
-    {
-        name: "home",
-        path: "/"
-    }, 
-    {
-        name: "services",
-        path: "/services"
-    }, 
-    {
-        name: "resume",
-        path: "/resume"
-    }, 
-    {
-        name: "work",
-        path: "/work"
-    }, 
-    {
-        name: "contact",
-        path: "/contact"
-    }, 
-]
+import { useState } from "react";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { CiMenuFries } from "react-icons/ci";
+import Nav from "./Nav";
 
 const MobileNav = () => {
-    const pathname = usePathname(); 
-    return (
-        <Sheet>
-            <SheetTrigger>
-                <CiMenuFries className="text-[32px] text-accent"/>
-            </SheetTrigger>
+  const [open, setOpen] = useState(false);
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger aria-label="Open menu" className="w-11 h-11 flex items-center justify-center">
+        <CiMenuFries className="text-[30px] text-accent" />
+      </SheetTrigger>
+      <SheetContent aria-describedby={undefined} className="on-blue flex flex-col text-white">
+        <SheetTitle className="mt-24 mb-10 text-center text-2xl font-extrabold text-white">Hafiz Abdulkareem</SheetTitle>
+        <Nav onNavigate={() => setOpen(false)} className="flex flex-col items-center gap-6 text-xl" />
+      </SheetContent>
+    </Sheet>
+  );
+};
 
-            <SheetContent className="flex flex-col">
-                {/* logo */}
-                <div className="mt-32 mb-40 text-center text-2xl">
-                  <Link href="/">
-                    <h1 className="text-4xl font-semibold">
-                        Hafiz<span className = "text-accent">.</span>
-                    </h1>
-                  </Link>
-                </div>
-                {/*nav*/}
-                <nav className="flex flex-col justify-center items-center gap-8">
-                  {links.map((link, index)=>{
-                    return( 
-                    <Link 
-                      href={link.path}
-                      key={index} 
-                      className={`${
-                        link.path === pathname && "text-accent border-b-2 border-accent"
-                      } text-xl capitalize hover:text-accent transition-all`}
-                      >
-                        {link.name}
-                    </Link>
-                    )
-                  })}
-                </nav>
-            </SheetContent>
-
-        </Sheet>
-    )
-}
-
-export default MobileNav
+export default MobileNav;

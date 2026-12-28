@@ -1,53 +1,67 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { FiDownload } from "react-icons/fi";
 
-import Socials from "@/components/Socials";
+import { Button } from "@/components/ui/button";
+import Board from "@/components/Board";
 import Photo from "@/components/Photo";
-import Stats from "@/components/Stats"
+import Socials from "@/components/Socials";
+import { cvPath, email, experience } from "@/lib/data";
 
 const Home = () => {
   return (
-    <section className="h-full">
-      <div className="container mx-auto h-full">
-        <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
-          {/* text */}
-          <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Backend Software Developer</span>
-            <h1 className="h1">
-              Hello! I am <br /> <span className="text-accent">Hafiz Abdulkareem</span>
-            </h1>
-            <p className="max-w-[500px] mb-9 text-white/80">
-              I excel at crafting stable and resilient back-end systems. I am proficient in several programming languages and technologies.
+    <>
+      <section className="on-blue bg-primary text-white">
+        <div className="container grid md:grid-cols-2 gap-10 lg:gap-16 items-center pt-4 pb-14 md:pb-20">
+          <div>
+            <Photo className="w-[132px] h-[132px] md:w-[160px] md:h-[160px]" />
+            <h1 className="mt-6 text-[38px] lg:text-[56px]">Hafiz Abdulkareem</h1>
+            <p className="mt-4 text-[19px] max-w-[32em]">
+              I&apos;m a software engineer in London, building Java and Spring Boot services for the NHS. Before
+              that I worked on demand forecasting at THG and in electricity at Silicon Grid.
             </p>
-            {/* btn and socials */}
-            <div className="flex flex-col xl:flex-row items-center gap-8">
-            <a href="/assets/Hafiz-Abdulkareem-CV.pdf" download>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="uppercase flex items-center gap-2"
-                >
-                  <span>Download CV</span>
-                  <FiDownload className="text-xl" />
-                </Button>
-              </a>
-              <div className="mb-8 xl:mb-0">
-                 <Socials 
-                  containerStyles="flex gap-6"
-                  iconStyles="w-9 h-9 border border-accent rounded-full flex 
-                  justify-center items-center text-accent text-base hover:bg-accent
-                  hover:text-primary hover:transition-all duration-500" />
-              </div>
+            <p className="mt-4">
+              <strong>Main skills:</strong> Java, Spring Boot, Python, SQL, PostgreSQL
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                {cvPath ? (
+                  <a href={cvPath} download>
+                    <FiDownload className="mr-2 text-xl" aria-hidden="true" />
+                    Download CV
+                  </a>
+                ) : (
+                  <Link href="/resume">See my experience</Link>
+                )}
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={`mailto:${email}`}>Email me</a>
+              </Button>
+              <Socials />
             </div>
           </div>
-          {/* photo placeholder */}
-          <div className = "order-1 xl:order-none mb-8 xl:mb-0">
-            <Photo />
-          </div>
+          <Board />
         </div>
-      </div>
-      <Stats />
-    </section>
+      </section>
+
+      <section className="container py-14 md:py-20">
+        <h2>Work</h2>
+        <ul className="mt-8 border-b-2 border-ink">
+          {experience.map((job) => (
+            <li key={job.company} className="border-t-2 border-ink py-5 grid md:grid-cols-[150px_1fr_1.2fr] gap-x-8 gap-y-1">
+              <span className="font-bold">{job.duration}</span>
+              <span>
+                <strong className="block text-xl leading-snug">{job.company}</strong>
+                <span className="text-soft">{job.position}</span>
+              </span>
+              <span>{job.summary}</span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/resume" className="inline-block mt-6 font-bold text-[#1b52b5] underline underline-offset-4">
+          Full experience and skills
+        </Link>
+      </section>
+    </>
   );
 };
 

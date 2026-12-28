@@ -1,24 +1,26 @@
-import Link from "next/link"
-
-import {FaGithub, FaLinkedin} from "react-icons/fa"
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { github, linkedin } from "@/lib/data";
 
 const socials = [
-    { icon: <FaGithub/>, path: "" },
-    { icon: <FaLinkedin/>, path: "" }
-]
+  { icon: <FaGithub />, label: "GitHub", href: github },
+  { icon: <FaLinkedin />, label: "LinkedIn", href: linkedin },
+];
 
-const Socials = ({ containerStyles, iconStyles }) => {
+const Socials = () => {
   return (
-    <div className={containerStyles}>
-      {socials.map((item, index)=>{
-        return (
-        <Link key={index} href={item.path} className={iconStyles}>
+    <div className="flex gap-3">
+      {socials.map((item) => (
+        <a
+          key={item.label}
+          href={item.href}
+          aria-label={item.label}
+          className="w-12 h-12 border-2 border-white rounded-full flex justify-center items-center text-xl hover:bg-accent hover:border-accent hover:text-ink transition-colors"
+        >
           {item.icon}
-        </Link>
-      );
-    })}
+        </a>
+      ))}
     </div>
   );
-}
+};
 
-export default Socials
+export default Socials;

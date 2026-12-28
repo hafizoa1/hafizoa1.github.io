@@ -1,40 +1,27 @@
-"use client"; 
+"use client";
 
-import { AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from "framer-motion";
 
+const STEPS = 6;
 
-//components 
-import Stairs from "./Stairs"
-
-const pathName = usePathname; 
-
+// Six green strips that drop away once, when the site first opens.
 const StairTransition = () => {
+  const reduced = useReducedMotion();
+  if (reduced) return null;
 
   return (
-    <>
-  <AnimatePresence mode="wait">
-    <div key={pathName}>
-      <div className = "h-screen w-screen fixed top-0 left-0 right-0 pointer-events-none z-40 flex">
-        <Stairs />
-      </div>
-      
-
-      <motion.div 
-        className="h-screen w-screen fixed bg-primary top-0 pointer-events-none" 
-        initial={{opacity: 1}}
-        animate={{
-          opacity:0, 
-          transition: {delay: 1, duration: 0.4, ease: "easeInOut"},
-        }}
+    <div aria-hidden="true" className="fixed inset-0 z-40 flex pointer-events-none overflow-hidden">
+      {[...Array(STEPS)].map((_, index) => (
+        <motion.div
+          key={index}
+          className="relative h-full w-full bg-ring"
+          initial={{ top: "0%" }}
+          animate={{ top: "100%" }}
+          transition={{ duration: 0.4, ease: "easeInOut", delay: (STEPS - index - 1) * 0.06 }}
         />
+      ))}
     </div>
-  
-  </AnimatePresence>
-  </>
-  ) 
-  
-}
+  );
+};
 
-export default StairTransition; 
+export default StairTransition;

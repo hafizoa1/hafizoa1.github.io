@@ -3,26 +3,30 @@
 @tailwind utilities;
 
 @layer base {
-  body{
-    @apply font-primary bg-primary text-white leading-loose; 
+  body {
+    @apply font-primary bg-white text-ink text-[17px] leading-relaxed;
   }
-  .h1 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold; 
+  h1,
+  h2 {
+    @apply font-extrabold leading-[1.08];
   }
-  .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold; 
+  h2 {
+    @apply text-[32px] md:text-[44px];
   }
-  .h3 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold; 
+  :focus-visible {
+    outline: 3px solid #1f5fd0;
+    outline-offset: 3px;
   }
-  .text-outline {
-    -webkit-text-stroke: 1px #ffffff; 
+  .on-blue :focus-visible {
+    outline-color: #ffc21a;
   }
-  .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99; 
-  }
-
 }
 
-
-
+.board text {
+  font: 800 27px "Rubik Variable", sans-serif;
+  text-anchor: middle;
+  fill: #171411;
+}
+.board a:hover text {
+  text-decoration: underline;
+}
